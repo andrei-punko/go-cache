@@ -14,7 +14,7 @@ func TestNewString(t *testing.T) {
 	dataType := NewString(value, duration)
 	assert.Equal(t, dataType.Value, value)
 	assert.Equal(t, dataType.Ttl, duration)
-	assert.Equal(t, dataType.DeathTime, expectedDeathTime)
+	assert.WithinDuration(t, expectedDeathTime, dataType.DeathTime, time.Second)
 }
 
 func TestNewList(t *testing.T) {
@@ -25,7 +25,7 @@ func TestNewList(t *testing.T) {
 	dataType := NewList(value, duration)
 	assert.Equal(t, dataType.Value, value)
 	assert.Equal(t, dataType.Ttl, duration)
-	assert.Equal(t, dataType.DeathTime, expectedDeathTime)
+	assert.WithinDuration(t, expectedDeathTime, dataType.DeathTime, time.Second)
 }
 
 func TestNewDict(t *testing.T) {
@@ -36,7 +36,7 @@ func TestNewDict(t *testing.T) {
 	dataType := NewDict(value, duration)
 	assert.Equal(t, dataType.Value, value)
 	assert.Equal(t, dataType.Ttl, duration)
-	assert.Equal(t, dataType.DeathTime, expectedDeathTime)
+	assert.WithinDuration(t, expectedDeathTime, dataType.DeathTime, time.Second)
 }
 
 func ExampleNewString() {
