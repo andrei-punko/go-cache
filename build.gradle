@@ -1,27 +1,22 @@
 plugins {
-    id 'com.github.blindpirate.gogradle' version '0.11.4'
+    id 'base'
 }
 
-golang {
-    // go import path of project to be built, NOT local file system path!
-    packagePath = 'github.com/andrei-punko/go-cache'
-}
+def osName = System.getProperty('os.name').toLowerCase()
+def goOs = osName.contains('windows') ? 'windows' : osName.contains('mac') ? 'darwin' : 'linux'
+def goExe = goOs == 'windows' ? '.exe' : ''
 
-dependencies {
-    golang {
-        build 'github.com/carlescere/scheduler'
-        build 'github.com/gorilla/mux@1.8.0'
-        build 'github.com/json-iterator/go'
-        build 'github.com/umpc/go-sortedmap'
-        test 'github.com/stretchr/testify'
+tasks.register('goBuild', Exec) {
+    group = 'build'
+    description = 'Builds the Go binary'
+    doFirst {
+        file('.gogradle').mkdirs()
     }
+    commandLine 'go', 'build', '-o', ".gogradle/${goOs}_amd64_go-cache${goExe}", '.'
 }
 
-goBuild {
-    // Cross-compile output
-    targetPlatform = ['windows-amd64', 'linux-amd64']
-
-    // Output location, can be relative path (to project root) or absolute path
-    // The ${} placeholder will be rendered in cross-compile
-    outputLocation = './.gogradle/${GOOS}_${GOARCH}_${PROJECT_NAME}${GOEXE}'
+tasks.register('goTest', Exec) {
+    group = 'verification'
+    description = 'Runs Go tests'
+    commandLine 'go', 'test', './...'
 }
