@@ -31,3 +31,6 @@ jobs:
 
     - name: Build with Gradle
       run: ./gradlew goBuild --no-daemon
+
+    - name: Run tests with Gradle
+      run: ./gradlew goTest --no-daemon
